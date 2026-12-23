@@ -46,6 +46,27 @@
     .stat .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .stat .val { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .stat .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      font-family: inherit;
+      font-size: 13px;
+      color: #374151;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chip span { color: var(--muted); font-size: 12px; margin-left: 2px; font-variant-numeric: tabular-nums; }
+    .chip.active { background: #1f2937; border-color: #1f2937; color: #fff; font-weight: 700; }
+    .chip.active span { color: #cbd5e1; }
     .toolbar {
       display: flex;
       gap: 8px;
@@ -126,7 +147,7 @@
     @media print {
       body { background: #fff; }
       .wrap { padding: 0; max-width: none; }
-      .toolbar, .search-hint, .footer-note { display: none !important; }
+      .chips, .toolbar, .search-hint, .footer-note { display: none !important; }
       .card { border: none; }
       tbody tr.check-row { background: #fff; }
     }
@@ -136,7 +157,7 @@
   <div class="wrap">
     <header>
       <h1>부조금 장부</h1>
-      <div class="subtitle">2026년 12월 · 1일차 #1~#30 · 2일차 #31~#77</div>
+      <div class="subtitle">2026년 12월 · 1일차 #1~#30 · 2일차 #31~#77 · 비고 카테고리별 보기</div>
     </header>
 
     <div class="stats">
@@ -160,6 +181,24 @@
       </div>
     </div>
 
+    <div class="chips" id="chips" role="group" aria-label="비고 카테고리">
+      <button type="button" class="chip active" data-cat="all">전체 <span>77</span></button>
+      <button type="button" class="chip" data-cat="친구">친구 <span>23</span></button>
+      <button type="button" class="chip" data-cat="KCC">KCC <span>12</span></button>
+      <button type="button" class="chip" data-cat="친척">친척 <span>8</span></button>
+      <button type="button" class="chip" data-cat="대불련">대불련 <span>8</span></button>
+      <button type="button" class="chip" data-cat="박재철">박재철 <span>6</span></button>
+      <button type="button" class="chip" data-cat="친구 가족">친구 가족 <span>3</span></button>
+      <button type="button" class="chip" data-cat="영숙">영숙 <span>3</span></button>
+      <button type="button" class="chip" data-cat="가족·인척">가족·인척 <span>3</span></button>
+      <button type="button" class="chip" data-cat="용운·재우 친구">용운·재우 친구 <span>2</span></button>
+      <button type="button" class="chip" data-cat="양정규">양정규 <span>2</span></button>
+      <button type="button" class="chip" data-cat="대학친구">대학친구 <span>1</span></button>
+      <button type="button" class="chip" data-cat="삼창특가 친구">삼창특가 친구 <span>1</span></button>
+      <button type="button" class="chip" data-cat="여자친구">여자친구 <span>1</span></button>
+      <button type="button" class="chip" data-cat="기타">기타 <span>4</span></button>
+    </div>
+
     <div class="toolbar">
       <input type="search" id="searchInput" placeholder="성명·상호·비고 검색" autocomplete="off" />
       <select id="sortSelect" aria-label="정렬">
@@ -168,7 +207,7 @@
         <option value="name">이름순</option>
       </select>
     </div>
-    <p class="search-hint" id="resultHint">카톡 미리보기에서 검색이 안 될 땐 Safari·Chrome으로 열어 주세요.</p>
+    <p class="search-hint" id="resultHint">카테고리를 누르면 그 묶음만 보여요. 카톡 미리보기에서 검색이 안 될 땐 Safari·Chrome으로 열어 주세요.</p>
 
     <div class="card">
       <section class="day-block" data-day="1">
@@ -183,36 +222,36 @@
             </tr>
           </thead>
           <tbody id="tbody1">
-          <tr data-no="1" data-amt="100000" data-day="1" data-name="임경준" data-note=""><td class="center row-no">1</td><td>임경준</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="2" data-amt="100000" data-day="1" data-name="김가현" data-note=""><td class="center row-no">2</td><td>김가현</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="3" data-amt="100000" data-day="1" data-name="임민경" data-note=""><td class="center row-no">3</td><td>임민경</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="4" data-amt="100000" data-day="1" data-name="조종천" data-note=""><td class="center row-no">4</td><td>조종천</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="5" data-amt="100000" data-day="1" data-name="백창훈" data-note=""><td class="center row-no">5</td><td>백창훈</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="6" data-amt="200000" data-day="1" data-name="김상덕" data-note=""><td class="center row-no">6</td><td>김상덕</td><td class="num amt">200,000</td><td class="note"></td></tr>
-          <tr data-no="7" data-amt="100000" data-day="1" data-name="최영만" data-note=""><td class="center row-no">7</td><td>최영만</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="8" data-amt="100000" data-day="1" data-name="박병규" data-note=""><td class="center row-no">8</td><td>박병규</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="9" data-amt="100000" data-day="1" data-name="주재림" data-note=""><td class="center row-no">9</td><td>주재림</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="10" data-amt="100000" data-day="1" data-name="김미선" data-note=""><td class="center row-no">10</td><td>김미선</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="11" data-amt="100000" data-day="1" data-name="전유란" data-note=""><td class="center row-no">11</td><td>전유란</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="12" data-amt="500000" data-day="1" data-name="허인태" data-note=""><td class="center row-no">12</td><td>허인태</td><td class="num amt">500,000</td><td class="note"></td></tr>
-          <tr data-no="13" data-amt="100000" data-day="1" data-name="양은숙" data-note=""><td class="center row-no">13</td><td>양은숙</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="14" data-amt="100000" data-day="1" data-name="양현남" data-note=""><td class="center row-no">14</td><td>양현남</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="15" data-amt="100000" data-day="1" data-name="양재규" data-note=""><td class="center row-no">15</td><td>양재규</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="16" data-amt="100000" data-day="1" data-name="양현규" data-note=""><td class="center row-no">16</td><td>양현규</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr class="check-row" data-no="17" data-amt="360000" data-day="1" data-name="예인어린이집 교사 일동" data-note="덧씀 확인 필요(360000원 추정)"><td class="center row-no">17</td><td>예인어린이집 교사 일동</td><td class="num amt">360,000</td><td class="note">덧씀 확인 필요(360000원 추정)</td></tr>
-          <tr data-no="18" data-amt="200000" data-day="1" data-name="문창식" data-note=""><td class="center row-no">18</td><td>문창식</td><td class="num amt">200,000</td><td class="note"></td></tr>
-          <tr data-no="19" data-amt="200000" data-day="1" data-name="예인어린이집 주임교사" data-note=""><td class="center row-no">19</td><td>예인어린이집 주임교사</td><td class="num amt">200,000</td><td class="note"></td></tr>
-          <tr data-no="20" data-amt="300000" data-day="1" data-name="허재평" data-note=""><td class="center row-no">20</td><td>허재평</td><td class="num amt">300,000</td><td class="note"></td></tr>
-          <tr data-no="21" data-amt="500000" data-day="1" data-name="이진형 외 4명" data-note="용운 친구"><td class="center row-no">21</td><td>이진형 외 4명</td><td class="num amt">500,000</td><td class="note">용운 친구</td></tr>
-          <tr data-no="22" data-amt="200000" data-day="1" data-name="정명훈" data-note=""><td class="center row-no">22</td><td>정명훈</td><td class="num amt">200,000</td><td class="note"></td></tr>
-          <tr data-no="23" data-amt="100000" data-day="1" data-name="장혜경" data-note=""><td class="center row-no">23</td><td>장혜경</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="24" data-amt="100000" data-day="1" data-name="양동희" data-note=""><td class="center row-no">24</td><td>양동희</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="25" data-amt="300000" data-day="1" data-name="범영자" data-note=""><td class="center row-no">25</td><td>범영자</td><td class="num amt">300,000</td><td class="note"></td></tr>
-          <tr data-no="26" data-amt="300000" data-day="1" data-name="정용재" data-note="용태 장인"><td class="center row-no">26</td><td>정용재</td><td class="num amt">300,000</td><td class="note">용태 장인</td></tr>
-          <tr data-no="27" data-amt="100000" data-day="1" data-name="유석준" data-note=""><td class="center row-no">27</td><td>유석준</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="28" data-amt="100000" data-day="1" data-name="권희진" data-note=""><td class="center row-no">28</td><td>권희진</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="29" data-amt="200000" data-day="1" data-name="임제남" data-note=""><td class="center row-no">29</td><td>임제남</td><td class="num amt">200,000</td><td class="note"></td></tr>
-          <tr data-no="30" data-amt="100000" data-day="1" data-name="박근태" data-note=""><td class="center row-no">30</td><td>박근태</td><td class="num amt">100,000</td><td class="note"></td></tr>
+          <tr data-no="1" data-amt="100000" data-day="1" data-cat="친구" data-name="임경준" data-note="친구"><td class="center row-no">1</td><td>임경준</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="2" data-amt="100000" data-day="1" data-cat="친구" data-name="김가현" data-note="친구"><td class="center row-no">2</td><td>김가현</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="3" data-amt="100000" data-day="1" data-cat="친구" data-name="김민경" data-note="친구"><td class="center row-no">3</td><td>김민경</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="4" data-amt="100000" data-day="1" data-cat="친구" data-name="조종천" data-note="친구"><td class="center row-no">4</td><td>조종천</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="5" data-amt="100000" data-day="1" data-cat="친구" data-name="백창훈" data-note="친구"><td class="center row-no">5</td><td>백창훈</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="6" data-amt="200000" data-day="1" data-cat="친구" data-name="김상덕" data-note="친구"><td class="center row-no">6</td><td>김상덕</td><td class="num amt">200,000</td><td class="note">친구</td></tr>
+          <tr data-no="7" data-amt="100000" data-day="1" data-cat="친구" data-name="최영만" data-note="친구"><td class="center row-no">7</td><td>최영만</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="8" data-amt="100000" data-day="1" data-cat="친구" data-name="박병규" data-note="친구"><td class="center row-no">8</td><td>박병규</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="9" data-amt="100000" data-day="1" data-cat="친구" data-name="주재림" data-note="친구"><td class="center row-no">9</td><td>주재림</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="10" data-amt="100000" data-day="1" data-cat="친구" data-name="김미선" data-note="친구"><td class="center row-no">10</td><td>김미선</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="11" data-amt="100000" data-day="1" data-cat="친구" data-name="전유란" data-note="친구"><td class="center row-no">11</td><td>전유란</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="12" data-amt="500000" data-day="1" data-cat="친구 가족" data-name="허인태" data-note="친구 장인"><td class="center row-no">12</td><td>허인태</td><td class="num amt">500,000</td><td class="note">친구 장인</td></tr>
+          <tr data-no="13" data-amt="100000" data-day="1" data-cat="친척" data-name="양은숙" data-note="친척(큰집)"><td class="center row-no">13</td><td>양은숙</td><td class="num amt">100,000</td><td class="note">친척(큰집)</td></tr>
+          <tr data-no="14" data-amt="100000" data-day="1" data-cat="친척" data-name="양현남" data-note="친척(큰집)"><td class="center row-no">14</td><td>양현남</td><td class="num amt">100,000</td><td class="note">친척(큰집)</td></tr>
+          <tr data-no="15" data-amt="100000" data-day="1" data-cat="친척" data-name="양재규" data-note="친척(큰집)"><td class="center row-no">15</td><td>양재규</td><td class="num amt">100,000</td><td class="note">친척(큰집)</td></tr>
+          <tr data-no="16" data-amt="100000" data-day="1" data-cat="친척" data-name="양현규" data-note="친척(큰집)"><td class="center row-no">16</td><td>양현규</td><td class="num amt">100,000</td><td class="note">친척(큰집)</td></tr>
+          <tr class="check-row" data-no="17" data-amt="360000" data-day="1" data-cat="영숙" data-name="예인어린이집 교사 일동" data-note="영숙"><td class="center row-no">17</td><td>예인어린이집 교사 일동</td><td class="num amt">360,000</td><td class="note">영숙</td></tr>
+          <tr data-no="18" data-amt="200000" data-day="1" data-cat="친구" data-name="문창식" data-note="친구"><td class="center row-no">18</td><td>문창식</td><td class="num amt">200,000</td><td class="note">친구</td></tr>
+          <tr data-no="19" data-amt="200000" data-day="1" data-cat="영숙" data-name="예인어린이집 주임교사" data-note="영숙"><td class="center row-no">19</td><td>예인어린이집 주임교사</td><td class="num amt">200,000</td><td class="note">영숙</td></tr>
+          <tr data-no="20" data-amt="300000" data-day="1" data-cat="친구 가족" data-name="허재평" data-note="친구 처남"><td class="center row-no">20</td><td>허재평</td><td class="num amt">300,000</td><td class="note">친구 처남</td></tr>
+          <tr data-no="21" data-amt="500000" data-day="1" data-cat="용운·재우 친구" data-name="이진형 외 4명" data-note="용운 친구"><td class="center row-no">21</td><td>이진형 외 4명</td><td class="num amt">500,000</td><td class="note">용운 친구</td></tr>
+          <tr data-no="22" data-amt="200000" data-day="1" data-cat="친구" data-name="정명훈" data-note="친구"><td class="center row-no">22</td><td>정명훈</td><td class="num amt">200,000</td><td class="note">친구</td></tr>
+          <tr data-no="23" data-amt="100000" data-day="1" data-cat="친구" data-name="장혜경" data-note="친구"><td class="center row-no">23</td><td>장혜경</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="24" data-amt="100000" data-day="1" data-cat="친구" data-name="양동희" data-note="친구"><td class="center row-no">24</td><td>양동희</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="25" data-amt="300000" data-day="1" data-cat="친구 가족" data-name="범영자" data-note="친구 장모"><td class="center row-no">25</td><td>범영자</td><td class="num amt">300,000</td><td class="note">친구 장모</td></tr>
+          <tr data-no="26" data-amt="300000" data-day="1" data-cat="가족·인척" data-name="정용재" data-note="용태 장인"><td class="center row-no">26</td><td>정용재</td><td class="num amt">300,000</td><td class="note">용태 장인</td></tr>
+          <tr data-no="27" data-amt="100000" data-day="1" data-cat="친구" data-name="유석준" data-note="친구"><td class="center row-no">27</td><td>유석준</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="28" data-amt="100000" data-day="1" data-cat="친구" data-name="권희진" data-note="친구"><td class="center row-no">28</td><td>권희진</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="29" data-amt="200000" data-day="1" data-cat="친구" data-name="임제남" data-note="친구"><td class="center row-no">29</td><td>임제남</td><td class="num amt">200,000</td><td class="note">친구</td></tr>
+          <tr data-no="30" data-amt="100000" data-day="1" data-cat="친구" data-name="박근태" data-note="친구"><td class="center row-no">30</td><td>박근태</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
           </tbody>
           <tfoot>
             <tr>
@@ -236,53 +275,53 @@
             </tr>
           </thead>
           <tbody id="tbody2">
-          <tr data-no="31" data-amt="300000" data-day="2" data-name="장현석" data-note=""><td class="center row-no">31</td><td>장현석</td><td class="num amt">300,000</td><td class="note"></td></tr>
-          <tr data-no="32" data-amt="100000" data-day="2" data-name="이종석" data-note=""><td class="center row-no">32</td><td>이종석</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="33" data-amt="100000" data-day="2" data-name="류성인" data-note="한국지인, 인테넷"><td class="center row-no">33</td><td>류성인</td><td class="num amt">100,000</td><td class="note">한국지인, 인테넷</td></tr>
-          <tr data-no="34" data-amt="50000" data-day="2" data-name="김윤호" data-note="kcc"><td class="center row-no">34</td><td>김윤호</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="35" data-amt="50000" data-day="2" data-name="정재호" data-note="kcc"><td class="center row-no">35</td><td>정재호</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="36" data-amt="50000" data-day="2" data-name="마흥식" data-note="kcc"><td class="center row-no">36</td><td>마흥식</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="37" data-amt="50000" data-day="2" data-name="고정훈" data-note="kcc"><td class="center row-no">37</td><td>고정훈</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="38" data-amt="200000" data-day="2" data-name="이상인, 혜영" data-note=""><td class="center row-no">38</td><td>이상인, 혜영</td><td class="num amt">200,000</td><td class="note"></td></tr>
-          <tr data-no="39" data-amt="50000" data-day="2" data-name="윤준기" data-note="kcc"><td class="center row-no">39</td><td>윤준기</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="40" data-amt="200000" data-day="2" data-name="심종섭" data-note=""><td class="center row-no">40</td><td>심종섭</td><td class="num amt">200,000</td><td class="note"></td></tr>
-          <tr data-no="41" data-amt="500000" data-day="2" data-name="박용대" data-note="청운대 정아·순옥"><td class="center row-no">41</td><td>박용대</td><td class="num amt">500,000</td><td class="note">청운대 정아·순옥</td></tr>
-          <tr data-no="42" data-amt="200000" data-day="2" data-name="양성욱" data-note="대학교친구"><td class="center row-no">42</td><td>양성욱</td><td class="num amt">200,000</td><td class="note">대학교친구</td></tr>
-          <tr data-no="43" data-amt="50000" data-day="2" data-name="신정은" data-note=""><td class="center row-no">43</td><td>신정은</td><td class="num amt">50,000</td><td class="note"></td></tr>
-          <tr data-no="44" data-amt="500000" data-day="2" data-name="전혜숙" data-note=""><td class="center row-no">44</td><td>전혜숙</td><td class="num amt">500,000</td><td class="note"></td></tr>
-          <tr data-no="45" data-amt="100000" data-day="2" data-name="정영자" data-note=""><td class="center row-no">45</td><td>정영자</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="46" data-amt="50000" data-day="2" data-name="최진영" data-note="kcc"><td class="center row-no">46</td><td>최진영</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="47" data-amt="50000" data-day="2" data-name="서정우" data-note="kcc"><td class="center row-no">47</td><td>서정우</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="48" data-amt="100000" data-day="2" data-name="심규운" data-note=""><td class="center row-no">48</td><td>심규운</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="49" data-amt="300000" data-day="2" data-name="윤재혁" data-note=""><td class="center row-no">49</td><td>윤재혁</td><td class="num amt">300,000</td><td class="note"></td></tr>
-          <tr data-no="50" data-amt="300000" data-day="2" data-name="길영미" data-note="수정이모"><td class="center row-no">50</td><td>길영미</td><td class="num amt">300,000</td><td class="note">수정이모</td></tr>
-          <tr data-no="51" data-amt="50000" data-day="2" data-name="최인식" data-note="대불련"><td class="center row-no">51</td><td>최인식</td><td class="num amt">50,000</td><td class="note">대불련</td></tr>
-          <tr data-no="52" data-amt="50000" data-day="2" data-name="김광현" data-note="kcc"><td class="center row-no">52</td><td>김광현</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="53" data-amt="200000" data-day="2" data-name="양정관, 정규" data-note="서울삼촌"><td class="center row-no">53</td><td>양정관, 정규</td><td class="num amt">200,000</td><td class="note">서울삼촌</td></tr>
-          <tr data-no="54" data-amt="100000" data-day="2" data-name="박수연 원장" data-note="예인어린이집"><td class="center row-no">54</td><td>박수연 원장</td><td class="num amt">100,000</td><td class="note">예인어린이집</td></tr>
-          <tr data-no="55" data-amt="200000" data-day="2" data-name="임광빈" data-note="골프존 카운티"><td class="center row-no">55</td><td>임광빈</td><td class="num amt">200,000</td><td class="note">골프존 카운티</td></tr>
-          <tr data-no="56" data-amt="50000" data-day="2" data-name="홍승환" data-note="kcc"><td class="center row-no">56</td><td>홍승환</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="57" data-amt="300000" data-day="2" data-name="황인상" data-note="재우친구"><td class="center row-no">57</td><td>황인상</td><td class="num amt">300,000</td><td class="note">재우친구</td></tr>
-          <tr data-no="58" data-amt="200000" data-day="2" data-name="김희찬" data-note=""><td class="center row-no">58</td><td>김희찬</td><td class="num amt">200,000</td><td class="note"></td></tr>
-          <tr data-no="59" data-amt="500000" data-day="2" data-name="양영석, 김옥순" data-note=""><td class="center row-no">59</td><td>양영석, 김옥순</td><td class="num amt">500,000</td><td class="note"></td></tr>
-          <tr data-no="60" data-amt="200000" data-day="2" data-name="홍장표" data-note="양정규"><td class="center row-no">60</td><td>홍장표</td><td class="num amt">200,000</td><td class="note">양정규</td></tr>
-          <tr data-no="61" data-amt="100000" data-day="2" data-name="김정" data-note="양정규"><td class="center row-no">61</td><td>김정</td><td class="num amt">100,000</td><td class="note">양정규</td></tr>
-          <tr data-no="62" data-amt="300000" data-day="2" data-name="최재식" data-note="아정인"><td class="center row-no">62</td><td>최재식</td><td class="num amt">300,000</td><td class="note">아정인</td></tr>
-          <tr data-no="63" data-amt="50000" data-day="2" data-name="이예지" data-note="kcc"><td class="center row-no">63</td><td>이예지</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="64" data-amt="50000" data-day="2" data-name="정승운" data-note="kcc"><td class="center row-no">64</td><td>정승운</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
-          <tr data-no="65" data-amt="100000" data-day="2" data-name="구도경" data-note="kcc"><td class="center row-no">65</td><td>구도경</td><td class="num amt">100,000</td><td class="note">kcc</td></tr>
-          <tr data-no="66" data-amt="100000" data-day="2" data-name="장은화" data-note="운여친"><td class="center row-no">66</td><td>장은화</td><td class="num amt">100,000</td><td class="note">운여친</td></tr>
-          <tr data-no="67" data-amt="100000" data-day="2" data-name="문진욱" data-note=""><td class="center row-no">67</td><td>문진욱</td><td class="num amt">100,000</td><td class="note"></td></tr>
-          <tr data-no="68" data-amt="100000" data-day="2" data-name="정해석" data-note="선일"><td class="center row-no">68</td><td>정해석</td><td class="num amt">100,000</td><td class="note">선일</td></tr>
-          <tr data-no="69" data-amt="100000" data-day="2" data-name="김소희 (22년차)" data-note="대불련"><td class="center row-no">69</td><td>김소희 (22년차)</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
-          <tr data-no="70" data-amt="100000" data-day="2" data-name="정석광" data-note="대불련"><td class="center row-no">70</td><td>정석광</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
-          <tr data-no="71" data-amt="200000" data-day="2" data-name="김태훈" data-note="대불련"><td class="center row-no">71</td><td>김태훈</td><td class="num amt">200,000</td><td class="note">대불련</td></tr>
-          <tr data-no="72" data-amt="100000" data-day="2" data-name="조윤제" data-note="대불련"><td class="center row-no">72</td><td>조윤제</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
-          <tr data-no="73" data-amt="100000" data-day="2" data-name="우성기" data-note="대불련"><td class="center row-no">73</td><td>우성기</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
-          <tr data-no="74" data-amt="100000" data-day="2" data-name="김미경" data-note="대불련"><td class="center row-no">74</td><td>김미경</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
-          <tr data-no="75" data-amt="100000" data-day="2" data-name="황동현" data-note="대불련"><td class="center row-no">75</td><td>황동현</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
-          <tr data-no="76" data-amt="200000" data-day="2" data-name="권현철" data-note="삼창특가"><td class="center row-no">76</td><td>권현철</td><td class="num amt">200,000</td><td class="note">삼창특가</td></tr>
-          <tr data-no="77" data-amt="100000" data-day="2" data-name="장미경" data-note=""><td class="center row-no">77</td><td>장미경</td><td class="num amt">100,000</td><td class="note"></td></tr>
+          <tr data-no="31" data-amt="300000" data-day="2" data-cat="친구" data-name="장현석" data-note="친구"><td class="center row-no">31</td><td>장현석</td><td class="num amt">300,000</td><td class="note">친구</td></tr>
+          <tr data-no="32" data-amt="100000" data-day="2" data-cat="친구" data-name="이종석" data-note="친구"><td class="center row-no">32</td><td>이종석</td><td class="num amt">100,000</td><td class="note">친구</td></tr>
+          <tr data-no="33" data-amt="100000" data-day="2" data-cat="기타" data-name="류성인" data-note="한국지인, 인테넷"><td class="center row-no">33</td><td>류성인</td><td class="num amt">100,000</td><td class="note">한국지인, 인테넷</td></tr>
+          <tr data-no="34" data-amt="50000" data-day="2" data-cat="KCC" data-name="김윤호" data-note="kcc"><td class="center row-no">34</td><td>김윤호</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="35" data-amt="50000" data-day="2" data-cat="KCC" data-name="정재호" data-note="kcc"><td class="center row-no">35</td><td>정재호</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="36" data-amt="50000" data-day="2" data-cat="KCC" data-name="마흥식" data-note="kcc"><td class="center row-no">36</td><td>마흥식</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="37" data-amt="50000" data-day="2" data-cat="KCC" data-name="고정훈" data-note="kcc"><td class="center row-no">37</td><td>고정훈</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="38" data-amt="200000" data-day="2" data-cat="박재철" data-name="이상인, 혜영" data-note="박재철 동생"><td class="center row-no">38</td><td>이상인, 혜영</td><td class="num amt">200,000</td><td class="note">박재철 동생</td></tr>
+          <tr data-no="39" data-amt="50000" data-day="2" data-cat="KCC" data-name="윤준기" data-note="kcc"><td class="center row-no">39</td><td>윤준기</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="40" data-amt="200000" data-day="2" data-cat="박재철" data-name="심종섭" data-note="박재철 친척"><td class="center row-no">40</td><td>심종섭</td><td class="num amt">200,000</td><td class="note">박재철 친척</td></tr>
+          <tr data-no="41" data-amt="500000" data-day="2" data-cat="기타" data-name="박용대" data-note=""><td class="center row-no">41</td><td>박용대</td><td class="num amt">500,000</td><td class="note"></td></tr>
+          <tr data-no="42" data-amt="200000" data-day="2" data-cat="대학친구" data-name="양성욱" data-note="대학교친구 · 청운대 정아·순옥"><td class="center row-no">42</td><td>양성욱</td><td class="num amt">200,000</td><td class="note">대학교친구 · 청운대 정아·순옥</td></tr>
+          <tr data-no="43" data-amt="50000" data-day="2" data-cat="박재철" data-name="신정은" data-note="박재철 회사동료"><td class="center row-no">43</td><td>신정은</td><td class="num amt">50,000</td><td class="note">박재철 회사동료</td></tr>
+          <tr data-no="44" data-amt="500000" data-day="2" data-cat="친척" data-name="전혜숙" data-note="작은외숙모 친척"><td class="center row-no">44</td><td>전혜숙</td><td class="num amt">500,000</td><td class="note">작은외숙모 친척</td></tr>
+          <tr data-no="45" data-amt="100000" data-day="2" data-cat="친척" data-name="정영자" data-note="친척(사촌)"><td class="center row-no">45</td><td>정영자</td><td class="num amt">100,000</td><td class="note">친척(사촌)</td></tr>
+          <tr data-no="46" data-amt="50000" data-day="2" data-cat="KCC" data-name="최진영" data-note="kcc"><td class="center row-no">46</td><td>최진영</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="47" data-amt="50000" data-day="2" data-cat="KCC" data-name="서정우" data-note="kcc"><td class="center row-no">47</td><td>서정우</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="48" data-amt="100000" data-day="2" data-cat="박재철" data-name="심규운" data-note="박재철 친척"><td class="center row-no">48</td><td>심규운</td><td class="num amt">100,000</td><td class="note">박재철 친척</td></tr>
+          <tr data-no="49" data-amt="300000" data-day="2" data-cat="친구" data-name="윤재혁" data-note="친구"><td class="center row-no">49</td><td>윤재혁</td><td class="num amt">300,000</td><td class="note">친구</td></tr>
+          <tr data-no="50" data-amt="300000" data-day="2" data-cat="가족·인척" data-name="길영미" data-note="수정이모"><td class="center row-no">50</td><td>길영미</td><td class="num amt">300,000</td><td class="note">수정이모</td></tr>
+          <tr data-no="51" data-amt="50000" data-day="2" data-cat="대불련" data-name="최인식" data-note="대불련"><td class="center row-no">51</td><td>최인식</td><td class="num amt">50,000</td><td class="note">대불련</td></tr>
+          <tr data-no="52" data-amt="50000" data-day="2" data-cat="KCC" data-name="김광현" data-note="kcc"><td class="center row-no">52</td><td>김광현</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="53" data-amt="200000" data-day="2" data-cat="가족·인척" data-name="양정관, 정규" data-note="서울삼촌"><td class="center row-no">53</td><td>양정관, 정규</td><td class="num amt">200,000</td><td class="note">서울삼촌</td></tr>
+          <tr data-no="54" data-amt="100000" data-day="2" data-cat="기타" data-name="박수연 원장" data-note="예인어린이집"><td class="center row-no">54</td><td>박수연 원장</td><td class="num amt">100,000</td><td class="note">예인어린이집</td></tr>
+          <tr data-no="55" data-amt="200000" data-day="2" data-cat="기타" data-name="임광빈" data-note="골프존 카운티"><td class="center row-no">55</td><td>임광빈</td><td class="num amt">200,000</td><td class="note">골프존 카운티</td></tr>
+          <tr data-no="56" data-amt="50000" data-day="2" data-cat="KCC" data-name="홍승환" data-note="kcc"><td class="center row-no">56</td><td>홍승환</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="57" data-amt="300000" data-day="2" data-cat="용운·재우 친구" data-name="황인상" data-note="재우친구"><td class="center row-no">57</td><td>황인상</td><td class="num amt">300,000</td><td class="note">재우친구</td></tr>
+          <tr data-no="58" data-amt="200000" data-day="2" data-cat="친구" data-name="김희찬" data-note="친구"><td class="center row-no">58</td><td>김희찬</td><td class="num amt">200,000</td><td class="note">친구</td></tr>
+          <tr data-no="59" data-amt="500000" data-day="2" data-cat="친척" data-name="양영석, 김옥순" data-note="친척(막내삼촌)"><td class="center row-no">59</td><td>양영석, 김옥순</td><td class="num amt">500,000</td><td class="note">친척(막내삼촌)</td></tr>
+          <tr data-no="60" data-amt="200000" data-day="2" data-cat="양정규" data-name="홍장표" data-note="양정규"><td class="center row-no">60</td><td>홍장표</td><td class="num amt">200,000</td><td class="note">양정규</td></tr>
+          <tr data-no="61" data-amt="100000" data-day="2" data-cat="양정규" data-name="김정" data-note="양정규"><td class="center row-no">61</td><td>김정</td><td class="num amt">100,000</td><td class="note">양정규</td></tr>
+          <tr data-no="62" data-amt="300000" data-day="2" data-cat="친척" data-name="최재식" data-note="아정인 친척(사촌)"><td class="center row-no">62</td><td>최재식</td><td class="num amt">300,000</td><td class="note">아정인 친척(사촌)</td></tr>
+          <tr data-no="63" data-amt="50000" data-day="2" data-cat="KCC" data-name="이예지" data-note="kcc"><td class="center row-no">63</td><td>이예지</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="64" data-amt="50000" data-day="2" data-cat="KCC" data-name="정승운" data-note="kcc"><td class="center row-no">64</td><td>정승운</td><td class="num amt">50,000</td><td class="note">kcc</td></tr>
+          <tr data-no="65" data-amt="100000" data-day="2" data-cat="KCC" data-name="구도경" data-note="kcc"><td class="center row-no">65</td><td>구도경</td><td class="num amt">100,000</td><td class="note">kcc</td></tr>
+          <tr data-no="66" data-amt="100000" data-day="2" data-cat="여자친구" data-name="장은화" data-note="운여친"><td class="center row-no">66</td><td>장은화</td><td class="num amt">100,000</td><td class="note">운여친</td></tr>
+          <tr data-no="67" data-amt="100000" data-day="2" data-cat="박재철" data-name="문진욱" data-note="박재철 친척"><td class="center row-no">67</td><td>문진욱</td><td class="num amt">100,000</td><td class="note">박재철 친척</td></tr>
+          <tr data-no="68" data-amt="100000" data-day="2" data-cat="박재철" data-name="정해석" data-note="선일, 박재철 회사동료"><td class="center row-no">68</td><td>정해석</td><td class="num amt">100,000</td><td class="note">선일, 박재철 회사동료</td></tr>
+          <tr data-no="69" data-amt="100000" data-day="2" data-cat="대불련" data-name="김소희 (22년차)" data-note="대불련"><td class="center row-no">69</td><td>김소희 (22년차)</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
+          <tr data-no="70" data-amt="100000" data-day="2" data-cat="대불련" data-name="정석광" data-note="대불련"><td class="center row-no">70</td><td>정석광</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
+          <tr data-no="71" data-amt="200000" data-day="2" data-cat="대불련" data-name="김태훈" data-note="대불련"><td class="center row-no">71</td><td>김태훈</td><td class="num amt">200,000</td><td class="note">대불련</td></tr>
+          <tr data-no="72" data-amt="100000" data-day="2" data-cat="대불련" data-name="조윤제" data-note="대불련"><td class="center row-no">72</td><td>조윤제</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
+          <tr data-no="73" data-amt="100000" data-day="2" data-cat="대불련" data-name="우석기" data-note="대불련"><td class="center row-no">73</td><td>우석기</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
+          <tr data-no="74" data-amt="100000" data-day="2" data-cat="대불련" data-name="김미경" data-note="대불련"><td class="center row-no">74</td><td>김미경</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
+          <tr data-no="75" data-amt="100000" data-day="2" data-cat="대불련" data-name="황동현" data-note="대불련"><td class="center row-no">75</td><td>황동현</td><td class="num amt">100,000</td><td class="note">대불련</td></tr>
+          <tr data-no="76" data-amt="200000" data-day="2" data-cat="삼창특가 친구" data-name="권현철" data-note="삼창특가 친구"><td class="center row-no">76</td><td>권현철</td><td class="num amt">200,000</td><td class="note">삼창특가 친구</td></tr>
+          <tr data-no="77" data-amt="100000" data-day="2" data-cat="영숙" data-name="장미경" data-note="영숙"><td class="center row-no">77</td><td>장미경</td><td class="num amt">100,000</td><td class="note">영숙</td></tr>
           </tbody>
           <tfoot>
             <tr>
@@ -307,7 +346,8 @@
 
     <p class="footer-note">
       ※ 노란 줄(#17 예인어린이집 교사 일동)은 손글씨 덧씀이 있어 금액(360,000원 추정)을 한 번 확인해 주세요.
-      <br />※ 2일차 중 손글씨가 흐린 곳(#33·#41·#50·#69·#76 비고, #36·#40·#53·#69 이름)은 원본과 한 번 대조해 주세요.
+      <br />※ 손글씨가 흐린 곳(#41 비고 여백, #42 "청운대 정아·순옥", #62 "아정인", #76 "삼창특가")은 원본과 한 번 대조해 주세요.
+      <br />※ 비고 열의 ″ 표시(#70~#75)는 바로 위 줄과 같은 '대불련'으로 적었어요.
     </p>
   </div>
 
@@ -319,6 +359,8 @@
       var totalLabel = document.getElementById('totalLabel');
       var totalSum = document.getElementById('totalSum');
       var blocks = Array.prototype.slice.call(document.querySelectorAll('.day-block'));
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+      var category = 'all';
 
       function update() {
         var q = searchInput.value.trim().toLowerCase();
@@ -350,9 +392,12 @@
             var text = (
               tr.getAttribute('data-no') + ' ' +
               tr.getAttribute('data-name') + ' ' +
-              tr.getAttribute('data-note')
+              tr.getAttribute('data-note') + ' ' +
+              tr.getAttribute('data-cat')
             ).toLowerCase();
-            var match = !q || text.indexOf(q) !== -1;
+            var matchCat = category === 'all' || tr.getAttribute('data-cat') === category;
+            var matchQ = !q || text.indexOf(q) !== -1;
+            var match = matchCat && matchQ;
             tr.classList.toggle('hidden', !match);
             if (match) {
               shown++;
@@ -361,18 +406,34 @@
           });
 
           block.querySelector('.footLabel').textContent =
-            (q ? '검색 ' : '') + block.getAttribute('data-day') + '일차 소계 (' + shown + '건)';
+            block.getAttribute('data-day') + '일차 소계 (' + shown + '건)';
           block.querySelector('.footTotal').textContent = sum.toLocaleString('ko-KR');
           shownAll += shown;
           sumAll += sum;
         });
 
-        totalLabel.textContent = (q ? '검색 합계 (' : '전체 합계 (') + shownAll + '건)';
+        var label = category === 'all' ? '' : ('[' + category + '] ');
+        totalLabel.textContent = label + '합계 (' + shownAll + '건)';
         totalSum.textContent = sumAll.toLocaleString('ko-KR');
-        resultHint.textContent = q
-          ? ('"' + searchInput.value.trim() + '" 검색 결과: ' + shownAll + '건 · ' + sumAll.toLocaleString('ko-KR') + '원')
-          : '카톡 미리보기에서 검색이 안 될 땐 Safari·Chrome으로 열어 주세요.';
+
+        var parts = [];
+        if (category !== 'all') parts.push(category);
+        if (q) parts.push('"' + searchInput.value.trim() + '"');
+        resultHint.textContent = parts.length
+          ? (parts.join(' · ') + ' 결과: ' + shownAll + '건 · ' + sumAll.toLocaleString('ko-KR') + '원')
+          : '카테고리를 누르면 그 묶음만 보여요. 카톡 미리보기에서 검색이 안 될 땐 Safari·Chrome으로 열어 주세요.';
       }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var cat = chip.getAttribute('data-cat');
+          category = (cat === category && cat !== 'all') ? 'all' : cat;
+          chips.forEach(function (c) {
+            c.classList.toggle('active', c.getAttribute('data-cat') === category);
+          });
+          update();
+        });
+      });
 
       searchInput.addEventListener('input', update);
       sortSelect.addEventListener('change', update);
